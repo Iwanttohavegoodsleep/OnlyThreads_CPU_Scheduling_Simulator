@@ -13,6 +13,8 @@ function ljf(proc, n) {
                 chosen = i;
             } else if (proc[i].burst > proc[chosen].burst) {
                 chosen = i;
+            } else if (proc[i].burst == proc[chosen].burst && comesFirst(proc[i], proc[chosen]) == 1) {
+                chosen = i;
             }
         }
 
