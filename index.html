@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OnlyThreads — CPU Scheduling Simulator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <h1>OnlyThreads</h1>
+      <p>CPU Scheduling Simulator</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+
+    <section class="panel input-panel" id="inputPanel">
+      <h2 class="step-title"><span>1</span> Pick an algorithm</h2>
+      <div class="algo-group">
+        <div class="algo-buttons" id="requiredButtons"></div>
+        <p class="group-label">Bonus</p>
+        <div class="algo-buttons" id="bonusButtons"></div>
+        <button type="button" class="algo-btn compare-btn" id="compareBtn" data-key="compare">Compare all algorithms</button>
+      </div>
+      <p class="algo-about" id="algoAbout"></p>
+
+      <h2 class="step-title"><span>2</span> Enter the processes</h2>
+      <div class="controls">
+        <label class="field">
+          <span>Number of processes <small>(1 to 10)</small></span>
+          <input type="text" id="processCount" value="3" inputmode="numeric" autocomplete="off">
+        </label>
+        <label class="field" id="quantumField" hidden>
+          <span>Time quantum</span>
+          <input type="text" id="quantum" inputmode="numeric" autocomplete="off" placeholder="e.g. 2">
+        </label>
+      </div>
+      <p class="field-error" id="countError" role="alert"></p>
+
+      <table class="input-table" id="inputTable">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Arrival</th>
+            <th>Burst</th>
+            <th>Priority</th>
+          </tr>
+        </thead>
+        <tbody id="inputBody"></tbody>
+      </table>
+      <button type="button" class="text-btn" id="loadExample">Fill in the example from the instructions</button>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="runBtn">Run</button>
+        <button type="button" class="btn quiet" id="resetBtn">Reset</button>
+      </div>
+
+      <div class="error-box" id="errorBox" role="alert" hidden>
+        <p>Fix these first:</p>
+        <ul id="errorList"></ul>
+      </div>
+    </section>
+
+    <section class="panel result-panel" id="resultPanel">
+      <div class="stale" id="staleBanner" hidden>
+        Inputs changed. Press <strong>Run</strong> to update the results.
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-chart" aria-hidden="true">
+          <span class="p1"></span><span class="p2"></span><span class="p3"></span>
+        </div>
+        <p>Your Gantt chart and results will show up here.</p>
+        <p class="muted">Pick an algorithm, enter the processes, then press Run.</p>
+      </div>
+
+      <div class="view" id="singleView" hidden>
+        <div class="output-head">
+          <h2 id="outputTitle"></h2>
+          <button type="button" class="btn small" id="exportBtn">Export CSV</button>
+        </div>
+
+        <div class="gantt-scroll">
+          <div class="gantt-wrap">
+            <div class="gantt" id="gantt"></div>
+            <div class="time-marker" id="timeMarker"><span></span></div>
+          </div>
+        </div>
+
+        <div class="player">
+          <button type="button" class="btn small" id="backBtn" title="Previous step">◀ Back</button>
+          <button type="button" class="btn small play" id="playBtn">▶ Play</button>
+          <button type="button" class="btn small" id="nextBtn" title="Next step">Next ▶</button>
+          <button type="button" class="btn small quiet" id="showAllBtn">Show all</button>
+          <label class="speed">Speed
+            <select id="speed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+        </div>
+        <p class="step-line" id="stepInfo"></p>
+
+        <h3>Results</h3>
+        <div class="table-scroll"><table class="results" id="resultsTable"></table></div>
+        <div class="averages" id="averages"></div>
+      </div>
+
+      <div class="view" id="compareView" hidden>
+        <div class="output-head">
+          <h2>All algorithms on the same processes</h2>
+        </div>
+        <p class="muted" id="compareNote"></p>
+        <div class="table-scroll"><table class="results compare-table" id="compareTable"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    Operating Systems final project · Aloba, Avellano, Bibera, Corsega, Delmonte
+  </footer>
+
+  <script src="js/core/common.js"></script>
+
+  <script src="js/algorithms/fcfs.js"></script>
+  <script src="js/algorithms/sjf.js"></script>
+  <script src="js/algorithms/srtf.js"></script>
+  <script src="js/algorithms/priority.js"></script>
+  <script src="js/algorithms/preemptivePriority.js"></script>
+  <script src="js/algorithms/roundRobin.js"></script>
+  <script src="js/algorithms/hrrn.js"></script>
+
+  <script src="js/core/algorithmList.js"></script>
+  <script src="js/core/validation.js"></script>
+  <script src="js/core/metrics.js"></script>
+
+  <script src="js/ui/gantt.js"></script>
+  <script src="js/ui/resultsTable.js"></script>
+  <script src="js/features/compare.js"></script>
+  <script src="js/features/export.js"></script>
+  <script src="js/ui/main.js"></script>
+</body>
+</html>
