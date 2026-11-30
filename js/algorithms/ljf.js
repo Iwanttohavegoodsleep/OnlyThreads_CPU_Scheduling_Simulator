@@ -16,6 +16,13 @@ function ljf(proc, n) {
             }
         }
 
+        if (chosen == -1) {
+            let next = nextArrivalTime(proc, n, time);
+            addGanttBlock(gantt, "Idle", time, next);
+            time = next;
+            continue;
+        }
+
         proc[chosen].firstStart = time;
         addGanttBlock(gantt, proc[chosen].name, time, time + proc[chosen].burst);
         time = time + proc[chosen].burst;
