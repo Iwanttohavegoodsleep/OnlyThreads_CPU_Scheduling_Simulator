@@ -15,6 +15,14 @@ function ljf(proc, n) {
                 chosen = i;
             }
         }
+
+        proc[chosen].firstStart = time;
+        addGanttBlock(gantt, proc[chosen].name, time, time + proc[chosen].burst);
+        time = time + proc[chosen].burst;
+        proc[chosen].remaining = 0;
+        proc[chosen].completion = time;
+        proc[chosen].done = 1;
+        finished++;
     }
     return gantt;
 }
