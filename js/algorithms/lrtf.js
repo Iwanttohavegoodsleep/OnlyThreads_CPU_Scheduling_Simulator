@@ -17,6 +17,14 @@ function lrtf(proc, n) {
             }
         }
 
+        if (chosen == -1) {
+            let next = nextArrivalTime(proc, n, time);
+            addGanttBlock(gantt, "Idle", time, next);
+            time = next;
+            running = -1;
+            continue;
+        }
+
         if (proc[chosen].firstStart == -1) {
             proc[chosen].firstStart = time;
         }
