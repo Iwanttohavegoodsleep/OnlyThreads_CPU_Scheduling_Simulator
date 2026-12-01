@@ -16,6 +16,22 @@ function lrtf(proc, n) {
                 chosen = i;
             }
         }
+
+        if (proc[chosen].firstStart == -1) {
+            proc[chosen].firstStart = time;
+        }
+        addGanttBlock(gantt, proc[chosen].name, time, time + 1);
+        proc[chosen].remaining--;
+        time++;
+
+        if (proc[chosen].remaining == 0) {
+            proc[chosen].completion = time;
+            proc[chosen].done = 1;
+            finished++;
+            running = -1;
+        } else {
+            running = chosen;
+        }
     }
     return gantt;
 }
