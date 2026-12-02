@@ -14,6 +14,8 @@ function lrtf(proc, n) {
                 chosen = i;
             } else if (proc[i].remaining > proc[chosen].remaining) {
                 chosen = i;
+            } else if (proc[i].remaining == proc[chosen].remaining && comesFirst(proc[i], proc[chosen]) == 1) {
+                chosen = i;
             }
         }
 
@@ -23,6 +25,10 @@ function lrtf(proc, n) {
             time = next;
             running = -1;
             continue;
+        }
+
+        if (running != -1 && proc[running].remaining == proc[chosen].remaining) {
+            chosen = running;
         }
 
         if (proc[chosen].firstStart == -1) {
