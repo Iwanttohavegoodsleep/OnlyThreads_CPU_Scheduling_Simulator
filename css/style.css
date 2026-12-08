@@ -408,6 +408,23 @@ input.invalid {
     padding-bottom: 30px;
 }
 
+.gantt.long {
+    flex-wrap: wrap;
+    row-gap: 34px;
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+.gantt.long::after {
+    content: "";
+    flex-grow: 1000;
+}
+
+.gantt.long .tick-start {
+    background: var(--panel);
+    padding: 0 2px;
+}
+
 .block {
     position: relative;
     flex-basis: 0;
